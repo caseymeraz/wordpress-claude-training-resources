@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<ruleset name="WordPress Coding Standards">
+    <description>PHP CodeSniffer configuration for WordPress projects</description>
+
+    <!-- What to scan -->
+    <file>.</file>
+
+    <!-- Exclude patterns -->
+    <exclude-pattern>/vendor/</exclude-pattern>
+    <exclude-pattern>/node_modules/</exclude-pattern>
+    <exclude-pattern>*.min.js</exclude-pattern>
+    <exclude-pattern>*.asset.php</exclude-pattern>
+    <exclude-pattern>/build/</exclude-pattern>
+    <exclude-pattern>/dist/</exclude-pattern>
+
+    <!-- How to scan -->
+    <!-- Show sniff codes in all reports -->
+    <arg value="ps"/>
+    <!-- Show progress -->
+    <arg name="extensions" value="php"/>
+    <!-- Parallel processing -->
+    <arg name="parallel" value="8"/>
+
+    <!-- Rules -->
+    <!-- Use WordPress coding standards -->
+    <rule ref="WordPress">
+        <!-- Allow short array syntax -->
+        <exclude name="Generic.Arrays.DisallowShortArraySyntax"/>
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+    </rule>
+
+    <!-- Use WordPress-Extra coding standards -->
+    <rule ref="WordPress-Extra">
+        <!-- Exclude file comment requirement -->
+        <exclude name="Squiz.Commenting.FileComment"/>
+    </rule>
+
+    <!-- Use WordPress-Docs coding standards -->
+    <rule ref="WordPress-Docs"/>
+
+    <!-- Use WordPress-Core coding standards -->
+    <rule ref="WordPress-Core"/>
+
+    <!-- Verify that everything in the global namespace is prefixed -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <!-- Change this to your project prefix -->
+            <property name="prefixes" type="array">
+                <element value="my_project"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Minimum WordPress version -->
+    <config name="minimum_supported_wp_version" value="6.0"/>
+
+    <!-- Test for PHP compatibility with PHP 8.0+ -->
+    <config name="testVersion" value="8.0-"/>
+    <rule ref="PHPCompatibilityWP"/>
+
+    <!-- Security rules -->
+    <rule ref="WordPress.Security"/>
+
+    <!-- Performance rules -->
+    <rule ref="WordPress.Performance"/>
+
+    <!-- WP.com VIP rules (optional, stricter standards) -->
+    <!-- Uncomment if targeting WordPress VIP -->
+    <!-- <rule ref="WordPress-VIP-Go"/> -->
+
+    <!-- Custom rules -->
+    <rule ref="Generic.PHP.DisallowShortOpenTag"/>
+    <rule ref="Generic.Files.LineEndings">
+        <properties>
+            <property name="eolChar" value="\n"/>
+        </properties>
+    </rule>
+</ruleset>

@@ -1,0 +1,99 @@
+# WordPress Core
+/wp-admin/
+/wp-includes/
+/wp-content/index.php
+/wp-content/languages
+/wp-content/plugins/index.php
+/wp-content/themes/index.php
+wp-*.php
+xmlrpc.php
+readme.html
+license.txt
+
+# WordPress Config
+wp-config.php
+wp-config-sample.php
+.htaccess
+
+# WordPress Cache
+/wp-content/cache/
+/wp-content/advanced-cache.php
+/wp-content/backup-db/
+/wp-content/backups/
+/wp-content/blogs.dir/
+/wp-content/upgrade/
+
+# WordPress Uploads (often too large for git)
+/wp-content/uploads/
+!/wp-content/uploads/.gitkeep
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# IDE & Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build & Compiled
+/build/
+/dist/
+*.min.js
+*.min.css
+*.map
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+error_log
+debug.log
+
+# Composer
+/composer.phar
+/composer.lock
+
+# NPM/Yarn
+package-lock.json
+yarn.lock
+.pnpm-store/
+
+# Testing
+/coverage/
+/phpunit.xml
+/.phpunit.result.cache
+
+# Deployment
+/deploy/
+*.zip
+*.tar.gz
+
+# Temporary Files
+*.tmp
+*.temp
+*.cache
+
+# ACF JSON (optional - consider committing these)
+# /wp-content/themes/*/acf-json/
+
+# Custom (project-specific)
+# Add your custom ignore patterns below
